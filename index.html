@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>SkinKind - Skincare Recommendation Studio</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="intake-panel" aria-labelledby="page-title">
+        <div class="brand-row">
+          <div class="brand-mark" aria-hidden="true">SK</div>
+          <div>
+            <p class="eyebrow">Personal skincare guide</p>
+            <h1 id="page-title">SkinKind</h1>
+          </div>
+        </div>
+
+        <form id="skinForm">
+          <div class="section-block">
+            <div class="section-heading">
+              <span>1</span>
+              <h2>Skin Profile</h2>
+            </div>
+
+            <label class="field">
+              <span>Skin type</span>
+              <select name="skinType" required>
+                <option value="">Choose one</option>
+                <option value="dry">Dry</option>
+                <option value="oily">Oily</option>
+                <option value="combination">Combination</option>
+                <option value="normal">Normal</option>
+                <option value="sensitive">Sensitive</option>
+                <option value="unsure">Not sure</option>
+              </select>
+            </label>
+
+            <div class="grid-two">
+              <label class="field">
+                <span>Age range</span>
+                <select name="ageRange">
+                  <option value="under-18">Under 18</option>
+                  <option value="18-24">18-24</option>
+                  <option value="25-34" selected>25-34</option>
+                  <option value="35-44">35-44</option>
+                  <option value="45-plus">45+</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Climate</span>
+                <select name="climate">
+                  <option value="humid">Humid</option>
+                  <option value="dry">Dry</option>
+                  <option value="cold">Cold</option>
+                  <option value="hot">Hot</option>
+                  <option value="mixed" selected>Mixed</option>
+                </select>
+              </label>
+            </div>
+
+            <fieldset class="choice-group">
+              <legend>Main concerns</legend>
+              <label><input type="checkbox" name="concerns" value="acne" /> Acne or breakouts</label>
+              <label><input type="checkbox" name="concerns" value="redness" /> Redness</label>
+              <label><input type="checkbox" name="concerns" value="pigmentation" /> Dark spots or uneven tone</label>
+              <label><input type="checkbox" name="concerns" value="texture" /> Texture or clogged pores</label>
+              <label><input type="checkbox" name="concerns" value="dehydration" /> Tightness or dehydration</label>
+              <label><input type="checkbox" name="concerns" value="aging" /> Fine lines</label>
+            </fieldset>
+
+            <fieldset class="choice-group">
+              <legend>Sensitive-skin symptoms</legend>
+              <label><input type="checkbox" name="symptoms" value="burning" /> Burning or stinging</label>
+              <label><input type="checkbox" name="symptoms" value="itching" /> Itching</label>
+              <label><input type="checkbox" name="symptoms" value="peeling" /> Scaling or peeling</label>
+              <label><input type="checkbox" name="symptoms" value="bumps" /> Bumps or hives</label>
+            </fieldset>
+          </div>
+
+          <div class="section-block">
+            <div class="section-heading">
+              <span>2</span>
+              <h2>Comfort And Habits</h2>
+            </div>
+
+            <fieldset class="segmented" aria-label="Sensitivity level">
+              <legend>Sensitivity level</legend>
+              <label><input type="radio" name="sensitivity" value="low" checked /> Low</label>
+              <label><input type="radio" name="sensitivity" value="medium" /> Medium</label>
+              <label><input type="radio" name="sensitivity" value="high" /> High</label>
+            </fieldset>
+
+            <div class="slider-field">
+              <label for="sunExposure">Daily sun exposure</label>
+              <input id="sunExposure" name="sunExposure" type="range" min="0" max="10" value="4" />
+              <div class="range-labels"><span>Low</span><span>High</span></div>
+            </div>
+
+            <fieldset class="choice-group">
+              <legend>Known triggers</legend>
+              <label><input type="checkbox" name="triggers" value="fragrance" /> Fragrance or cosmetics</label>
+              <label><input type="checkbox" name="triggers" value="weather" /> Heat, cold, or wind</label>
+              <label><input type="checkbox" name="triggers" value="pollution" /> Pollution or dust</label>
+              <label><input type="checkbox" name="triggers" value="stress" /> Stress or poor sleep</label>
+            </fieldset>
+
+            <div class="grid-two">
+              <label class="field">
+                <span>Current cleanser</span>
+                <select name="cleanser">
+                  <option value="none">None</option>
+                  <option value="gentle" selected>Gentle</option>
+                  <option value="foaming">Foaming</option>
+                  <option value="scrub">Scrub or exfoliating</option>
+                </select>
+              </label>
+
+              <label class="field">
+                <span>Routine experience</span>
+                <select name="experience">
+                  <option value="simple" selected>Beginner / simple</option>
+                  <option value="balanced">Comfortable</option>
+                  <option value="advanced">Advanced</option>
+                </select>
+              </label>
+            </div>
+          </div>
+
+          <div class="section-block">
+            <div class="section-heading">
+              <span>3</span>
+              <h2>Face Areas And Photos</h2>
+            </div>
+
+            <div class="face-area-grid">
+              <label><input type="checkbox" name="areas" value="forehead" /> Forehead</label>
+              <label><input type="checkbox" name="areas" value="cheeks" /> Cheeks</label>
+              <label><input type="checkbox" name="areas" value="nose" /> Nose</label>
+              <label><input type="checkbox" name="areas" value="chin" /> Chin</label>
+              <label><input type="checkbox" name="areas" value="under-eye" /> Under-eye</label>
+              <label><input type="checkbox" name="areas" value="jawline" /> Jawline</label>
+            </div>
+
+            <label class="upload-zone" for="skinImages">
+              <input id="skinImages" name="skinImages" type="file" accept="image/*" multiple />
+              <span class="upload-icon" aria-hidden="true">+</span>
+              <strong>Add face-area images</strong>
+              <small>Photos stay in this browser and are used for preview and routine context.</small>
+            </label>
+
+            <div id="previewGrid" class="preview-grid" aria-live="polite"></div>
+
+            <label class="field">
+              <span>Notes from what you see in the photos</span>
+              <textarea name="photoNotes" rows="4" placeholder="Example: small bumps on forehead, dry flakes near nose, redness on cheeks"></textarea>
+            </label>
+          </div>
+
+          <button class="primary-action" type="submit">Create recommendation</button>
+        </form>
+      </section>
+
+      <aside class="results-panel" aria-live="polite">
+        <div class="visual-area">
+          <div class="skin-portrait" aria-hidden="true">
+            <div class="glow glow-one"></div>
+            <div class="glow glow-two"></div>
+            <div class="face-shape">
+              <div class="brow brow-left"></div>
+              <div class="brow brow-right"></div>
+              <div class="eye eye-left"></div>
+              <div class="eye eye-right"></div>
+              <div class="nose-line"></div>
+              <div class="mouth"></div>
+              <div class="zone zone-forehead">Forehead</div>
+              <div class="zone zone-cheeks">Cheeks</div>
+              <div class="zone zone-chin">Chin</div>
+            </div>
+          </div>
+          <p class="privacy-note">Based on Pandhi et al., Frontiers in Medicine 2025, DOI 10.3389/fmed.2025.1625172. Not a diagnosis; for painful, sudden, infected, or persistent skin changes, see a dermatologist.</p>
+        </div>
+
+        <div id="recommendation" class="recommendation empty-state">
+          <p class="eyebrow">Your plan will appear here</p>
+          <h2>Answer the intake to build a morning and night routine.</h2>
+          <p>The site combines skin type, concerns, sensitivity, climate, habits, selected face areas, and uploaded photo context into a clear starter plan.</p>
+        </div>
+      </aside>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
